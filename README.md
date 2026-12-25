@@ -2,6 +2,8 @@
 
 **Five Claude skills for product decisions you have to defend, in one plugin.** You bring the question and what you know. You get one page with an answer, the evidence behind it and what would change it.
 
+For CPOs, product leaders and anyone else who has to defend a product decision.
+
 | Question | Skill | Ask, for example |
 |---|---|---|
 | Should we build it? | [build-or-not](https://github.com/damjangataric/build-or-not) | *"Should we build a customer portal?"* |
@@ -33,6 +35,19 @@ The pages come in a plain default look. You can also choose Alpine, the look of 
 
 ## Your data
 The plugin has no server and no connector of its own, and it sends nothing to its author. The skills work in your chat with what you give them and with the tools you have connected to Claude.
+
+- **Scripts:** the skills run Python scripts in Claude's code environment to read your files and to write the pages. For the PDF they use a Chrome, Chromium or Edge browser that is already there.
+- **Fonts:** the default looks bring their own. If your brand uses another Google font, a page can load it from Google Fonts or the jsDelivr font library when it is opened. Those services then see the visitor's internet address, as with any web font, but not what is on the page.
+
+## If something doesn't work
+- **Claude answers without using a skill:** start a new chat and name the skill, for example *"Use build-or-not: should we build a customer portal?"*
+- **A skill shows up twice:** remove the copy you installed on its own.
+- **There is no PDF:** download the page, open it in your browser and choose **Save as PDF** there.
+
+## Help
+Found a problem or missing something? [Open an issue](https://github.com/damjangataric/cpo-power-pack/issues). Issues are public, so leave out company details.
+
+For a security problem, [report it privately](https://github.com/damjangataric/cpo-power-pack/security/advisories/new) instead.
 
 ## Versions
 [CHANGELOG.md](CHANGELOG.md) lists which version of each skill is inside. The pack holds released versions only.
