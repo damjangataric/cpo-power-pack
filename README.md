@@ -14,7 +14,7 @@ See what they produce: [damjangataric.github.io/cpo-power-pack](https://damjanga
 
 ## Install
 **Claude on the web, in the desktop app and in Cowork:**
-1. [Download the pack](https://damjangataric.github.io/cpo-power-pack/cpo-power-pack-v0.1.0.zip). Keep it as a ZIP file.
+1. [Download the pack](https://damjangataric.github.io/cpo-power-pack/cpo-power-pack-v0.1.1.zip). Keep it as a ZIP file.
 2. In Claude, open **Customize > Plugins > Add > Upload plugin** and choose the file.
 3. Start a new chat and ask your question.
 
