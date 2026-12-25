@@ -1,0 +1,239 @@
+{
+  "about": "What the dashboard hub and the interview show for each next step: why it matters, roughly how long it takes, what to have ready, and the kind of question it starts (upload, decision or info). Keyed by criterion id in coverage.json.",
+  "steps": {
+    "logo-primary": {
+      "kind": "upload",
+      "minutes": 2,
+      "why": "Every output needs the real logo; without it Claude has to leave a gap or guess.",
+      "prepare": "Your logo as SVG (best) or a large PNG with a transparent background."
+    },
+    "logo-negative": {
+      "kind": "upload",
+      "minutes": 3,
+      "why": "Dark slides, covers and footers need a logo that stays visible on them.",
+      "prepare": "A white or light logo file, if you have one. If not, I can propose one from your logo."
+    },
+    "logo-mono": {
+      "kind": "upload",
+      "minutes": 3,
+      "why": "Stamps, watermarks and one-colour documents need a logo in a single colour.",
+      "prepare": "A one-colour logo file, if you have one. If not, I can propose one."
+    },
+    "logo-symbol": {
+      "kind": "upload",
+      "minutes": 2,
+      "why": "Small spaces like app icons, avatars and favicons need the mark without the name.",
+      "prepare": "The symbol, icon or \"mini\" logo file on its own."
+    },
+    "logo-minsize": {
+      "kind": "decision",
+      "minutes": 1,
+      "why": "Below a certain size the logo stops reading; a minimum keeps it legible everywhere.",
+      "prepare": "Nothing. I'll suggest a size you can accept."
+    },
+    "logo-clearspace": {
+      "kind": "decision",
+      "minutes": 1,
+      "why": "Space around the logo keeps other elements from crowding it.",
+      "prepare": "Nothing, or the clear-space rule from your brand book."
+    },
+    "logo-orientations": {
+      "kind": "upload",
+      "minutes": 5,
+      "why": "Wide headers need the horizontal version and square spaces the stacked one.",
+      "prepare": "Horizontal and stacked logo files, or the symbol and wordmark separately so I can propose them."
+    },
+    "logo-favicon": {
+      "kind": "decision",
+      "minutes": 3,
+      "why": "Browser tabs and bookmarks show the favicon; a full logo shrunk to 16px turns into a smudge.",
+      "prepare": "Nothing if the symbol or a small logo is already in. Otherwise the small logo file."
+    },
+    "logo-misuse": {
+      "kind": "info",
+      "minutes": 3,
+      "why": "Naming what must never happen stops stretched, recoloured or crowded logos.",
+      "prepare": "The don'ts page of your brand book, if there is one."
+    },
+    "colour-brand": {
+      "kind": "info",
+      "minutes": 3,
+      "why": "Colour is the fastest way people recognise a brand.",
+      "prepare": "Your colour codes (HEX, RGB or CMYK), or a logo, template or website to read them from."
+    },
+    "colour-neutral": {
+      "kind": "decision",
+      "minutes": 2,
+      "why": "Text, backgrounds and borders come from greys; a defined ramp keeps them consistent.",
+      "prepare": "Nothing. I'll derive greys that suit your colours."
+    },
+    "colour-roles": {
+      "kind": "decision",
+      "minutes": 3,
+      "why": "Roles say which colour is for text, buttons and backgrounds, so Claude uses each one in the right place.",
+      "prepare": "Nothing. I'll propose roles with contrast already checked."
+    },
+    "colour-dark": {
+      "kind": "decision",
+      "minutes": 4,
+      "why": "Dark slides and dark-mode pages need colours that still work on black.",
+      "prepare": "Your dark-background examples, if any. Otherwise I'll propose a dark theme."
+    },
+    "type-family": {
+      "kind": "info",
+      "minutes": 2,
+      "why": "Every output has text, so without a brand font everything starts off-brand.",
+      "prepare": "Your font names, or a document or website that uses them."
+    },
+    "type-pair": {
+      "kind": "decision",
+      "minutes": 2,
+      "why": "Separate heading and body fonts give hierarchy; one font for both is a valid choice too.",
+      "prepare": "Nothing, or your heading and body fonts if they differ."
+    },
+    "type-scale": {
+      "kind": "decision",
+      "minutes": 2,
+      "why": "A scale keeps heading sizes consistent across decks, documents and pages.",
+      "prepare": "Nothing. I'll propose a scale you can accept."
+    },
+    "type-source": {
+      "kind": "info",
+      "minutes": 2,
+      "why": "Your team needs to know where to get each font and whether they may install it.",
+      "prepare": "Where the fonts come from (Google Fonts, Adobe, a purchased licence)."
+    },
+    "type-substitutions": {
+      "kind": "decision",
+      "minutes": 2,
+      "why": "PowerPoint and Word may not have your font; a named substitute keeps documents close to the brand.",
+      "prepare": "Nothing. I'll suggest standard Office fonts that match."
+    },
+    "icon-style": {
+      "kind": "decision",
+      "minutes": 1,
+      "why": "Mixed icon styles make a brand look assembled from parts.",
+      "prepare": "An icon you like, or a screenshot of icons from your site."
+    },
+    "icon-source": {
+      "kind": "decision",
+      "minutes": 2,
+      "why": "One named icon set means every new icon matches the others.",
+      "prepare": "The icon set you use, if any. Otherwise I'll suggest free sets in your style."
+    },
+    "icon-sizes": {
+      "kind": "decision",
+      "minutes": 1,
+      "why": "Standard sizes keep icons aligned with your type and spacing.",
+      "prepare": "Nothing. I'll propose sizes on your spacing grid."
+    },
+    "icon-rules": {
+      "kind": "info",
+      "minutes": 3,
+      "why": "Rules cover what a style name can't: colour, stroke, when to use an icon at all.",
+      "prepare": "Nothing, or the icon page of your brand book."
+    },
+    "voice-traits": {
+      "kind": "info",
+      "minutes": 3,
+      "why": "Three words give Claude a direction for everything it writes in your name.",
+      "prepare": "How you'd describe your brand to a new colleague."
+    },
+    "voice-example": {
+      "kind": "info",
+      "minutes": 2,
+      "why": "One real line shows the voice better than any description.",
+      "prepare": "A sentence from your website, a post or an email you're proud of."
+    },
+    "voice-use": {
+      "kind": "info",
+      "minutes": 3,
+      "why": "Your own words make writing sound like you, not like generic marketing.",
+      "prepare": "Words and phrases you use often, including product names."
+    },
+    "voice-avoid": {
+      "kind": "info",
+      "minutes": 3,
+      "why": "Words you avoid are as recognisable as words you use.",
+      "prepare": "Jargon, clichés or competitor terms you never want to see."
+    },
+    "voice-audience": {
+      "kind": "info",
+      "minutes": 3,
+      "why": "Customers, partners and staff often need a different tone.",
+      "prepare": "Who you write for, with one example line each if you have them."
+    },
+    "voice-rules": {
+      "kind": "info",
+      "minutes": 4,
+      "why": "Rules settle the details: British or American spelling, numbers, headings, emoji.",
+      "prepare": "Your writing guide, if there is one."
+    },
+    "layout-base": {
+      "kind": "decision",
+      "minutes": 1,
+      "why": "A base unit makes spacing consistent without measuring each gap.",
+      "prepare": "Nothing. 8px is a safe default."
+    },
+    "layout-scale": {
+      "kind": "decision",
+      "minutes": 1,
+      "why": "A spacing scale gives a fixed set of gaps to choose from.",
+      "prepare": "Nothing. I'll build it from the base unit."
+    },
+    "layout-radius": {
+      "kind": "decision",
+      "minutes": 1,
+      "why": "Sharp, soft or round corners say a lot about a brand's character.",
+      "prepare": "A button or card from your site, or just a preference."
+    },
+    "layout-grids": {
+      "kind": "decision",
+      "minutes": 4,
+      "why": "Grids give pages, slides and documents the same structure.",
+      "prepare": "A slide or document template, if you have one."
+    },
+    "imagery-style": {
+      "kind": "info",
+      "minutes": 4,
+      "why": "Photos and illustrations carry the brand as much as colour; a description guides every choice.",
+      "prepare": "Two or three images that feel like your brand, and one that doesn't."
+    },
+    "imagery-examples": {
+      "kind": "upload",
+      "minutes": 3,
+      "why": "Examples show the style better than words, and your team can reuse them.",
+      "prepare": "Three images you own or may use."
+    },
+    "imagery-avoid": {
+      "kind": "info",
+      "minutes": 2,
+      "why": "Naming what to avoid keeps out stock-photo clichés.",
+      "prepare": "Nothing, or images you've seen and disliked."
+    },
+    "bg-one": {
+      "kind": "upload",
+      "minutes": 6,
+      "why": "A brand background makes covers, title slides and headers recognisable at a glance.",
+      "prepare": "A cover, banner or key visual you already use, ideally the original without text on it. Otherwise I'll propose clean ones."
+    },
+    "bg-themes": {
+      "kind": "decision",
+      "minutes": 4,
+      "why": "Light documents and dark slides each need their own version.",
+      "prepare": "Nothing. I'll make both from the first background."
+    },
+    "bg-sizes": {
+      "kind": "decision",
+      "minutes": 4,
+      "why": "Slides, document covers and social posts have different shapes, and text needs its own clear area in each.",
+      "prepare": "Nothing. I'll recompose it for each use."
+    },
+    "bg-rules": {
+      "kind": "info",
+      "minutes": 2,
+      "why": "Rules say where a background goes and where it must stay out, like behind body text.",
+      "prepare": "Nothing. I'll propose two rules."
+    }
+  }
+}

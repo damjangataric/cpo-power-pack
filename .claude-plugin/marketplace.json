@@ -1,0 +1,17 @@
+{
+  "name": "cpo-power-pack",
+  "owner": {
+    "name": "Damjan Gataric",
+    "url": "https://github.com/damjangataric"
+  },
+  "description": "CPO Power Pack: five skills for product decisions you have to defend.",
+  "plugins": [
+    {
+      "name": "cpo-power-pack",
+      "source": "./",
+      "description": "Five skills for product decisions you have to defend: what to build, what to fund, whether an AI feature is ready, whether a launch worked, all in your own brand.",
+      "category": "productivity",
+      "keywords": ["product-management", "decision", "cpo"]
+    }
+  ]
+}

@@ -1,0 +1,794 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brand-system:brand:0.1",
+  "title": "brand-system manifest (brand.json)",
+  "description": "Everything about a brand that is not a design token: logo files, font sources, icon rules, voice, imagery, layout and history. Tokens live in DTCG files referenced from `tokens`.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "brand",
+    "tokens"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "enum": [
+        "0.2"
+      ]
+    },
+    "brand": {
+      "type": "object",
+      "required": [
+        "name",
+        "slug"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "fictional": {
+          "type": "boolean"
+        },
+        "goalTier": {
+          "enum": [
+            "basic",
+            "advanced",
+            "professional"
+          ]
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": [
+        "base",
+        "themes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/path"
+        },
+        "themes": {
+          "description": "Theme name → token files layered on top of `base`, in order. An empty list means the base alone.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/path"
+            }
+          }
+        },
+        "defaultTheme": {
+          "type": "string"
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/logoVariant"
+          },
+          "description": "Every logo file, described by layout × colour × the background it's made for. Exactly one should have primary: true."
+        },
+        "favicon": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "svg"
+          ],
+          "properties": {
+            "svg": {
+              "$ref": "#/$defs/path"
+            },
+            "ico": {
+              "$ref": "#/$defs/path"
+            },
+            "png": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/path"
+              },
+              "description": "size (e.g. '180') → file"
+            },
+            "source": {
+              "type": "string",
+              "description": "Variant id the favicon was made from"
+            }
+          }
+        },
+        "minSize": {
+          "$ref": "#/$defs/minSize"
+        },
+        "clearSpace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "misuse": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fonts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "family",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "heading",
+                  "body",
+                  "mono",
+                  "display",
+                  "other"
+                ]
+              },
+              "source": {
+                "description": "Where the font can be loaded from. `commercial` fonts are never bundled; outputs fall back to the token's fallback stack.",
+                "enum": [
+                  "google-fonts",
+                  "system",
+                  "self-hosted",
+                  "commercial",
+                  "adobe-fonts"
+                ]
+              },
+              "license": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/path"
+                }
+              }
+            }
+          }
+        },
+        "substitutions": {
+          "description": "Font to use when the brand font is unavailable in a given output type (e.g. Office files on a machine without the font).",
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "web",
+              "slides",
+              "documents",
+              "spreadsheets",
+              "images",
+              "video"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "iconography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "enum": [
+            "line",
+            "fill",
+            "duotone",
+            "mixed"
+          ]
+        },
+        "strokeWidth": {
+          "$ref": "#/$defs/dimension"
+        },
+        "corner": {
+          "enum": [
+            "sharp",
+            "rounded"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "library",
+                "folder"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "description": "e.g. Lucide, Phosphor, Material Symbols"
+            },
+            "url": {
+              "type": "string"
+            },
+            "path": {
+              "$ref": "#/$defs/path"
+            }
+          }
+        },
+        "sizes": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "uniqueItems": true
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "audience": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "wordList": {
+          "type": "object",
+          "properties": {
+            "use": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "avoid": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "audiences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grids": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "web",
+              "slides",
+              "documents"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "columns": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "margin": {
+                "type": "string"
+              },
+              "gutter": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "imagery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "type": "string",
+          "minLength": 1
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "description": "Material the brand was built from (uploads, interviews). Used to show provenance in the dashboard.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "manual",
+              "brand-guidelines",
+              "logo",
+              "image",
+              "document",
+              "website",
+              "other"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "text"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "backgrounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "file",
+              "theme",
+              "colors"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "file": {
+                "$ref": "#/$defs/path",
+                "description": "Rendered image (PNG) or SVG"
+              },
+              "svg": {
+                "$ref": "#/$defs/path",
+                "description": "Scalable master"
+              },
+              "theme": {
+                "type": "string",
+                "description": "Theme it belongs to, e.g. light or dark"
+              },
+              "style": {
+                "enum": [
+                  "dots",
+                  "grid",
+                  "lines",
+                  "symbol",
+                  "gradient",
+                  "waves",
+                  "custom",
+                  "image",
+                  "solid"
+                ]
+              },
+              "size": {
+                "type": "string",
+                "pattern": "^\\d+x\\d+$"
+              },
+              "use": {
+                "type": "string"
+              },
+              "colors": {
+                "type": "object",
+                "required": [
+                  "base",
+                  "ink",
+                  "opacity"
+                ],
+                "additionalProperties": false,
+                "description": "Base colour plus the pattern ink at its maximum opacity: what check me uses to prove text stays readable",
+                "properties": {
+                  "base": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-Fa-f]{6}$"
+                  },
+                  "ink": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-Fa-f]{6}$"
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "generated": {
+                "type": "string"
+              },
+              "layout": {
+                "enum": [
+                  "over",
+                  "beside",
+                  "solid"
+                ],
+                "description": "over: text may sit anywhere on it (subtle patterns). beside: text only in textArea, never on the image. solid: plain colour."
+              },
+              "textArea": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "side": {
+                    "enum": [
+                      "left",
+                      "top"
+                    ]
+                  },
+                  "box": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "description": "x0, y0, x1, y1 as fractions"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recipe": {
+          "type": "object",
+          "description": "How the backgrounds were made, so new sizes can be generated later",
+          "additionalProperties": true
+        }
+      }
+    },
+    "draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "of",
+        "started"
+      ],
+      "description": "Present only in a draft pack: the proposals that wait for the owner's yes.",
+      "properties": {
+        "of": {
+          "type": "string"
+        },
+        "started": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "pendingDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "started"
+      ],
+      "description": "Present in a real pack while a draft of proposals is open.",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "started": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Decisions the owner made about check me findings and the like. The brand book wins over generic advice.",
+      "properties": {
+        "acceptedWarnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sharing": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Written by package_brand.py: when and for whom the brand pack was last packaged.",
+      "properties": {
+        "packaged": {
+          "type": "string",
+          "format": "date"
+        },
+        "version": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": "string",
+          "description": "Hash of the brand as packaged, so package_brand.py can tell when it changed under the same version."
+        },
+        "audience": {
+          "type": "string",
+          "enum": [
+            "solo",
+            "team"
+          ]
+        },
+        "owner": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)[^\\\\]+$",
+      "description": "Relative path inside the brand pack."
+    },
+    "dimension": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "px",
+            "rem",
+            "pt",
+            "mm"
+          ]
+        }
+      }
+    },
+    "minSize": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "px",
+            "mm",
+            "pt"
+          ]
+        },
+        "appliesTo": {
+          "type": "string",
+          "description": "Variant id; omitted = primary"
+        }
+      }
+    },
+    "logoVariant": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "layout",
+        "colour"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "layout": {
+          "enum": [
+            "horizontal",
+            "vertical",
+            "symbol",
+            "wordmark"
+          ]
+        },
+        "colour": {
+          "enum": [
+            "full",
+            "mono",
+            "negative"
+          ],
+          "description": "full = brand colours; mono = single colour; negative = reversed for dark backgrounds"
+        },
+        "background": {
+          "enum": [
+            "light",
+            "dark",
+            "any"
+          ]
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "minSize": {
+          "$ref": "#/$defs/minSize"
+        },
+        "generated": {
+          "type": "string",
+          "description": "How Claude produced it (e.g. 'recoloured from primary'): marks a proposal to confirm"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

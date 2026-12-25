@@ -1,0 +1,224 @@
+{
+  "schema_version": "1",
+  "title": "Reroute your own parcel in Track (sample)",
+  "question": "Should we let people reroute their own parcel in Track?",
+  "made_up": true,
+  "level": "epic",
+  "status": "draft",
+  "date": "2026-12-16",
+  "decide_by": "2027-01-10",
+  "decider": "Greta Steinbock, CPO",
+  "prepared_by": "Senior PM, Track",
+  "verdict": {
+    "call": "build-smaller",
+    "confidence": "medium",
+    "summary": "Almost one in four mountain deliveries fails on the first try, but full rerouting would take a quarter before anyone has tested whether people will use it. Build one choice first, a neighbour or a pickup point (option A, about 4 weeks), measure failed deliveries, then decide on the rest."
+  },
+  "reasons": [
+    {
+      "text": "23% of mountain deliveries fail on the first try, and 61% of those people had opened Track that morning.",
+      "evidence": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "text": "Couriers take about 1,900 calls a month from people who want a different drop-off.",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "text": "A neighbour or pickup point costs about a third of full rerouting (4 weeks against 12), because Route already knows the pickup points.",
+      "evidence": [
+        "E5"
+      ]
+    },
+    {
+      "text": "We have no test of whether people will change the drop-off in the app instead of calling the courier.",
+      "evidence": [
+        "E4"
+      ]
+    }
+  ],
+  "flip_facts": [
+    {
+      "fact": "Fewer than 10% of people who are offered the choice use it",
+      "would_change_to": "dont-build",
+      "how_to_find": "4-week beta in two valleys, about 1,200 parcels"
+    },
+    {
+      "fact": "More than 40% of people who change a drop-off want a different address",
+      "would_change_to": "build",
+      "how_to_find": "Same beta: count taps on \"Another address\", which says it's coming"
+    }
+  ],
+  "problem": {
+    "statement": "People know in the morning that they won't be home, but Track only lets them watch the parcel arrive at a locked door.",
+    "who": "People in mountain villages who track a parcel in the app",
+    "size": "About 38,000 mountain deliveries a month; 23% fail on the first try",
+    "today": "Call the courier, leave a note on the door, or wait for the second trip",
+    "evidence": [
+      "E1",
+      "E2",
+      "E3"
+    ]
+  },
+  "risks": [
+    {
+      "risk": "value",
+      "rating": "medium",
+      "summary": "The problem is well measured, but we don't know yet whether people will use the app or keep calling the courier.",
+      "evidence": [
+        "E1",
+        "E4"
+      ]
+    },
+    {
+      "risk": "usability",
+      "rating": "medium",
+      "summary": "In rival apps, people lose trust when a late change is refused. Show the cut-off time before they choose, and test it with a prototype.",
+      "evidence": [
+        "E6"
+      ]
+    },
+    {
+      "risk": "feasibility",
+      "rating": "low",
+      "summary": "Route already plans stops at pickup points, so the first step is mostly front end. The estimate comes from the tech lead (TRK-412).",
+      "evidence": [
+        "E5"
+      ]
+    },
+    {
+      "risk": "viability",
+      "rating": "low",
+      "summary": "Fits the 2027 Track goal and saves couriers second trips. No legal concerns have come up so far.",
+      "evidence": [
+        "E3",
+        "E7"
+      ]
+    }
+  ],
+  "fit": {
+    "text": "Directly supports the 2027 goal of growing Track revenue 40% with the same 12 people.",
+    "evidence": [
+      "E7"
+    ]
+  },
+  "cost": {
+    "text": "Full rerouting needs half the Track team (5 engineers, 1 designer) for a quarter, plus help from Route. The neighbour or pickup choice alone takes about 4 weeks.",
+    "estimate": "Full rerouting ~12 weeks; neighbour or pickup point ~4 weeks (engineering estimate)",
+    "ongoing": "Low: pickup points are already kept up to date in Route",
+    "opportunity_cost": "Delays the new notification settings by one quarter",
+    "evidence": [
+      "E5"
+    ]
+  },
+  "alternatives": [
+    {
+      "option": "Neighbour or pickup point first, then decide",
+      "why": "Solves the locked door for about a third of the cost, and tests whether people will choose in the app.",
+      "chosen": true
+    },
+    {
+      "option": "Full rerouting in Q1: any address, any time slot",
+      "why": "Bigger potential win, but commits a whole quarter before the key assumption is tested."
+    },
+    {
+      "option": "A \"call your courier\" button",
+      "why": "Takes days to build, but adds to the 1,900 calls couriers already take on mountain roads."
+    },
+    {
+      "option": "Do nothing",
+      "why": "Keeps failing 23% of mountain deliveries on the first try."
+    }
+  ],
+  "premortem": [
+    "People kept calling the courier, because a call feels safer than a button.",
+    "Changes came in after the van had left, were refused, and made people angrier than a failed delivery.",
+    "Neighbours got tired of taking in parcels, and pickup points in small villages filled up."
+  ],
+  "next": {
+    "metrics": [
+      {
+        "metric": "Failed first tries in the beta valleys",
+        "target": "Under 15% (today 23%)",
+        "by": "End of February"
+      },
+      {
+        "metric": "People offered the choice who use it",
+        "target": "At least 20%",
+        "by": "End of February"
+      },
+      {
+        "metric": "Courier calls about drop-offs",
+        "target": "Under 1,000 a month (today ~1,900)",
+        "by": "End of March"
+      }
+    ],
+    "kill_criteria": [
+      "Fewer than 10% of people offered the choice use it after 4 weeks",
+      "More than 5% of changed parcels end up in the wrong place"
+    ],
+    "first_step": "Clickable prototype of the drop-off screen with its cut-off time, tested with 6 people from two villages in the first two weeks of January."
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "23% of mountain deliveries fail on the first try because nobody can take the parcel",
+      "source": "Route analytics, Q3-Q4 2026",
+      "strength": 3
+    },
+    {
+      "id": "E2",
+      "claim": "61% of people whose delivery failed had opened Track that morning",
+      "source": "Track analytics, Nov 2026",
+      "strength": 3
+    },
+    {
+      "id": "E3",
+      "claim": "Couriers take ~1,900 calls a month from people who want a different drop-off",
+      "source": "Courier phone logs, Oct-Nov 2026",
+      "strength": 3
+    },
+    {
+      "id": "E4",
+      "claim": "In 8 interviews, 5 people wanted to change the drop-off themselves; 2 would still call the courier",
+      "source": "Recipient interviews, Nov 2026",
+      "strength": 2
+    },
+    {
+      "id": "E5",
+      "claim": "Neighbour or pickup point ~4 weeks, full rerouting ~12 weeks",
+      "source": "Engineering estimate (tech lead), TRK-412",
+      "strength": 2
+    },
+    {
+      "id": "E6",
+      "claim": "Changes that are refused at the last minute are the top complaint about rerouting in rival apps",
+      "source": "Review-site scan of 3 competitors",
+      "strength": 2
+    },
+    {
+      "id": "E7",
+      "claim": "2027 goal: +40% Track revenue with the team staying at 12 people",
+      "source": "2027 company strategy deck",
+      "strength": 3
+    }
+  ],
+  "gaps": [
+    "No test yet of whether people will change the drop-off in the app instead of calling the courier",
+    "How full the pickup points get in ski season"
+  ],
+  "assumptions": [
+    {
+      "text": "Mountain deliveries stay near 38,000 a month in Q1",
+      "by": "PM estimate"
+    },
+    {
+      "text": "The two beta valleys behave like the other mountain routes",
+      "by": "Claude, not checked"
+    }
+  ]
+}

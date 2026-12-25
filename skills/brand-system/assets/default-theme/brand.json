@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/brand.schema.json",
+  "schemaVersion": "0.1",
+  "brand": {
+    "name": "Your brand",
+    "slug": "your-brand",
+    "version": "0.0.0",
+    "goalTier": "basic"
+  },
+  "tokens": {
+    "base": "tokens.json",
+    "themes": { "light": [] },
+    "defaultTheme": "light"
+  },
+  "logo": {},
+  "typography": { "fonts": [] },
+  "iconography": {},
+  "voice": {},
+  "layout": {},
+  "imagery": {},
+  "sources": [],
+  "history": []
+}

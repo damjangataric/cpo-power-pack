@@ -1,0 +1,14 @@
+{
+  "name": "cpo-power-pack",
+  "displayName": "CPO Power Pack",
+  "version": "0.1.0",
+  "description": "Five skills for product decisions you have to defend: what to build, what to fund, whether an AI feature is ready, whether a launch worked, all in your own brand. Each ends in one page you can share.",
+  "author": {
+    "name": "Damjan Gataric",
+    "url": "https://github.com/damjangataric"
+  },
+  "homepage": "https://damjangataric.github.io/cpo-power-pack/",
+  "repository": "https://github.com/damjangataric/cpo-power-pack",
+  "license": "MIT",
+  "keywords": ["product-management", "decision", "prioritization", "product-portfolio", "ai-evals", "launch-review", "brand", "cpo"]
+}

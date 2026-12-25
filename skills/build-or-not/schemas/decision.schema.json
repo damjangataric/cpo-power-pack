@@ -1,0 +1,785 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/damjangataric/build-or-not/schemas/decision.schema.json",
+  "title": "build-or-not decision",
+  "description": "Saved state of a build-or-not run. scripts/decision.py checks the same rules plus cross-references (evidence ids, all four risks, call-specific fields).",
+  "type": "object",
+  "required": [
+    "title",
+    "question",
+    "level",
+    "date",
+    "verdict",
+    "reasons",
+    "risks",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "file_version": {
+      "type": "object",
+      "description": "Written by scripts/render.py: the version in the downloaded files' names. Don't edit.",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fingerprint": {
+          "type": "string"
+        }
+      }
+    },
+    "title": {
+      "type": "string"
+    },
+    "made_up": {
+      "type": "boolean",
+      "description": "True for an example or a test: page 1 then says that all numbers are made up"
+    },
+    "company": {
+      "type": "string",
+      "description": "The user's company, as it should stand on the page. Shown only in the Alpine look, with its initials."
+    },
+    "question": {
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "feature",
+        "epic",
+        "product"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "final"
+      ],
+      "default": "draft"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "decide_by": {
+      "type": "string",
+      "format": "date"
+    },
+    "decider": {
+      "type": "string"
+    },
+    "prepared_by": {
+      "type": "string"
+    },
+    "lang": {
+      "type": "string",
+      "default": "en"
+    },
+    "audience": {
+      "enum": [
+        "internal",
+        "external",
+        "both"
+      ],
+      "description": "Who uses it: our own teams, an external market, or both (dual-purpose)."
+    },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Fields the user chose to skip, such as decider and decide_by. They must stay empty."
+    },
+    "differentiator": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "risk": {
+          "enum": [
+            "value",
+            "usability",
+            "feasibility",
+            "viability"
+          ]
+        },
+        "by": {
+          "type": "string"
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "call",
+        "confidence",
+        "summary"
+      ],
+      "properties": {
+        "call": {
+          "enum": [
+            "build",
+            "build-smaller",
+            "not-yet",
+            "dont-build"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/cited"
+      }
+    },
+    "flip_facts": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "fact"
+        ],
+        "properties": {
+          "fact": {
+            "type": "string"
+          },
+          "would_change_to": {
+            "enum": [
+              "build",
+              "build-smaller",
+              "not-yet",
+              "dont-build"
+            ]
+          },
+          "how_to_find": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "problem": {
+      "type": "object",
+      "properties": {
+        "statement": {
+          "type": "string"
+        },
+        "who": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "today": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/ids"
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "risk",
+          "rating",
+          "summary"
+        ],
+        "properties": {
+          "risk": {
+            "enum": [
+              "value",
+              "usability",
+              "feasibility",
+              "viability"
+            ]
+          },
+          "rating": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/ids"
+          },
+          "by_audience": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "audience",
+                "rating",
+                "summary"
+              ],
+              "properties": {
+                "audience": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "$ref": "#/$defs/ids"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fit": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/ids"
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": "string"
+        },
+        "ongoing": {
+          "type": "string"
+        },
+        "opportunity_cost": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/ids"
+        }
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "option"
+        ],
+        "properties": {
+          "option": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "chosen": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "premortem": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next": {
+      "type": "object",
+      "properties": {
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "metric",
+              "target"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "kill_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "first_step": {
+          "type": "string"
+        },
+        "instead": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "claim",
+          "source",
+          "strength"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "strength": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "0 assumption, 1 opinion, 2 anecdote, 3 data, 4 tested"
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What we don't know yet: missing information, not evidence"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "method": {
+      "type": "string"
+    },
+    "revisit": {
+      "type": "object",
+      "description": "Set when this decision revisits an earlier one. Start it with scripts/revisit.py.",
+      "required": [
+        "previous"
+      ],
+      "properties": {
+        "previous": {
+          "type": "object",
+          "required": [
+            "date",
+            "call"
+          ],
+          "properties": {
+            "date": {
+              "type": "string"
+            },
+            "call": {
+              "enum": [
+                "build",
+                "build-smaller",
+                "not-yet",
+                "dont-build"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "summary": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "risks": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "item"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "flip-fact",
+                  "kill-criterion",
+                  "metric"
+                ]
+              },
+              "item": {
+                "type": "string",
+                "description": "What the earlier decision said, word for word"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "holds",
+                  "triggered"
+                ],
+                "description": "open: not known yet; holds: checked, nothing changes; triggered: the flip fact came true, the kill criterion was hit, or the metric was missed"
+              },
+              "would_change_to": {
+                "enum": [
+                  "build",
+                  "build-smaller",
+                  "not-yet",
+                  "dont-build"
+                ]
+              },
+              "result": {
+                "type": "string",
+                "description": "What was found"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string"
+              },
+              "call": {
+                "enum": [
+                  "build",
+                  "build-smaller",
+                  "not-yet",
+                  "dont-build"
+                ]
+              },
+              "confidence": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ai_bar": {
+      "type": "object",
+      "description": "For an AI feature: a first quality bar to agree before the build, handed on to ship-ai-or-not. Field names match ship-ai-or-not's failure_modes.",
+      "required": [
+        "proposed_by",
+        "failure_modes"
+      ],
+      "properties": {
+        "proposed_by": {
+          "type": "string"
+        },
+        "failure_modes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "definition",
+              "target"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "definition": {
+                "type": "string",
+                "description": "What counts as a failure, so two reviewers would agree"
+              },
+              "target": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "Pass rate needed before launch"
+              },
+              "must_pass": {
+                "type": "boolean"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "description": "Optional ICE or RICE score: a summary of the assessment, off unless the user wants it. Confidence is worked out from the evidence strength behind impact, so it is not a field.",
+      "required": [
+        "method",
+        "impact"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "ice",
+            "rice"
+          ]
+        },
+        "impact": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "ICE: 1-10. RICE: 0.25, 0.5, 1, 2 or 3"
+            },
+            "basis": {
+              "type": "string",
+              "description": "Unit or how it was worked out"
+            },
+            "by": {
+              "type": "string",
+              "description": "Whose estimate"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "ease": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "ICE only: 1-10"
+            },
+            "basis": {
+              "type": "string",
+              "description": "Unit or how it was worked out"
+            },
+            "by": {
+              "type": "string",
+              "description": "Whose estimate"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reach": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "RICE only: people or accounts per period"
+            },
+            "basis": {
+              "type": "string",
+              "description": "Unit or how it was worked out"
+            },
+            "by": {
+              "type": "string",
+              "description": "Whose estimate"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "effort": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "RICE only: person-months or another unit"
+            },
+            "basis": {
+              "type": "string",
+              "description": "Unit or how it was worked out"
+            },
+            "by": {
+              "type": "string",
+              "description": "Whose estimate"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "enum": [
+        "later",
+        "no",
+        "done"
+      ],
+      "description": "What the user said to \"Go through what's still open?\": ask later, no, or done (gone through). Not shown on the page."
+    }
+  },
+  "$defs": {
+    "ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cited": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "evidence": {
+              "$ref": "#/$defs/ids"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

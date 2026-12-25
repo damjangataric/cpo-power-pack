@@ -1,0 +1,613 @@
+{
+  "version": "0.2",
+  "depthLabels": [
+    "Missing",
+    "Defined",
+    "Systematic",
+    "Enforced"
+  ],
+  "categories": [
+    {
+      "id": "logo",
+      "label": "Logo",
+      "maxDepth": 3,
+      "criteria": [
+        {
+          "depth": 1,
+          "id": "logo-primary",
+          "label": "Primary logo",
+          "action": "Add your primary logo (SVG preferred)",
+          "test": {
+            "logoVariant": {}
+          }
+        },
+        {
+          "depth": 2,
+          "id": "logo-negative",
+          "label": "Negative (for dark backgrounds)",
+          "action": "Add a negative logo for dark backgrounds",
+          "test": {
+            "anyOf": [
+              {
+                "logoVariant": {
+                  "colour": "negative"
+                }
+              },
+              {
+                "logoVariant": {
+                  "background": "dark"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "depth": 2,
+          "id": "logo-mono",
+          "label": "Single-colour version",
+          "action": "Add a single-colour logo",
+          "test": {
+            "logoVariant": {
+              "colour": "mono"
+            }
+          }
+        },
+        {
+          "depth": 2,
+          "id": "logo-symbol",
+          "label": "Brandmark (the symbol alone)",
+          "action": "Add the brandmark, the symbol alone, for small spaces",
+          "test": {
+            "logoVariant": {
+              "layout": "symbol"
+            }
+          }
+        },
+        {
+          "depth": 2,
+          "id": "logo-minsize",
+          "label": "Minimum size",
+          "action": "Set the logo's minimum size",
+          "test": {
+            "manifest": "logo.minSize"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "logo-clearspace",
+          "label": "Clear space rule",
+          "action": "Describe the clear space around the logo",
+          "test": {
+            "manifest": "logo.clearSpace"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "logo-orientations",
+          "label": "Secondary logo (horizontal and vertical versions)",
+          "action": "Add a secondary logo, so you have a horizontal and a stacked version",
+          "test": {
+            "allOf": [
+              {
+                "logoVariant": {
+                  "layout": "horizontal"
+                }
+              },
+              {
+                "logoVariant": {
+                  "layout": "vertical"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "depth": 3,
+          "id": "logo-favicon",
+          "label": "Favicon",
+          "action": "Make a favicon from the brandmark",
+          "test": {
+            "manifest": "logo.favicon.svg"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "logo-misuse",
+          "label": "3+ misuse rules",
+          "action": "List 3 ways the logo must never be used",
+          "test": {
+            "manifest": "logo.misuse",
+            "minItems": 3
+          }
+        },
+        {
+          "depth": 3,
+          "id": "logo-check",
+          "label": "Logo files pass check",
+          "action": "Fix logo file issues",
+          "test": {
+            "check": "logo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "label": "Colour",
+      "maxDepth": 3,
+      "criteria": [
+        {
+          "depth": 1,
+          "id": "colour-brand",
+          "label": "Brand colours",
+          "test": {
+            "tokens": "color.brand",
+            "minTokens": 1
+          },
+          "action": "Add your brand colours"
+        },
+        {
+          "depth": 2,
+          "id": "colour-neutral",
+          "label": "Neutral ramp (5+ steps)",
+          "test": {
+            "tokens": "color.neutral",
+            "minTokens": 5
+          },
+          "action": "Create a neutral grey ramp"
+        },
+        {
+          "depth": 2,
+          "id": "colour-roles",
+          "label": "Colour roles",
+          "test": {
+            "tokensAll": [
+              "color.role.background",
+              "color.role.surface",
+              "color.role.text",
+              "color.role.text-muted",
+              "color.role.primary",
+              "color.role.on-primary",
+              "color.role.accent",
+              "color.role.border"
+            ]
+          },
+          "action": "Assign colour roles (background, text, primary…)"
+        },
+        {
+          "depth": 2,
+          "id": "colour-dark",
+          "label": "Dark theme",
+          "test": {
+            "minThemes": 2
+          },
+          "action": "Add a dark theme"
+        },
+        {
+          "depth": 3,
+          "id": "colour-contrast",
+          "label": "Contrast passes (WCAG AA)",
+          "test": {
+            "check": "contrast"
+          },
+          "action": "Fix colour contrast failures"
+        }
+      ]
+    },
+    {
+      "id": "typography",
+      "label": "Typography",
+      "maxDepth": 3,
+      "criteria": [
+        {
+          "depth": 1,
+          "id": "type-family",
+          "label": "Brand font",
+          "test": {
+            "tokens": "font.family",
+            "minTokens": 1
+          },
+          "action": "Choose your brand font"
+        },
+        {
+          "depth": 1,
+          "id": "type-fallback",
+          "label": "Fallback fonts",
+          "test": {
+            "check": "font_fallbacks"
+          },
+          "action": "Add fallback fonts"
+        },
+        {
+          "depth": 2,
+          "id": "type-pair",
+          "label": "Heading and body fonts",
+          "test": {
+            "tokensAll": [
+              "font.family.heading",
+              "font.family.body"
+            ]
+          },
+          "action": "Set separate heading and body fonts"
+        },
+        {
+          "depth": 2,
+          "id": "type-scale",
+          "label": "Type scale (5+ styles)",
+          "test": {
+            "tokens": "typography",
+            "minTokens": 5
+          },
+          "action": "Define a type scale (headings to captions)"
+        },
+        {
+          "depth": 2,
+          "id": "type-source",
+          "label": "Font sources declared",
+          "test": {
+            "manifest": "typography.fonts",
+            "minItems": 1
+          },
+          "action": "Note where each font comes from and its licence"
+        },
+        {
+          "depth": 3,
+          "id": "type-substitutions",
+          "label": "Office substitutions",
+          "test": {
+            "allOf": [
+              {
+                "manifest": "typography.substitutions.slides"
+              },
+              {
+                "manifest": "typography.substitutions.documents"
+              }
+            ]
+          },
+          "action": "Pick Office substitutes for slides and documents"
+        },
+        {
+          "depth": 3,
+          "id": "type-check",
+          "label": "Fonts pass check",
+          "test": {
+            "check": "fonts"
+          },
+          "action": "Fix font issues"
+        }
+      ]
+    },
+    {
+      "id": "iconography",
+      "label": "Iconography",
+      "maxDepth": 3,
+      "criteria": [
+        {
+          "depth": 1,
+          "id": "icon-style",
+          "label": "Icon style",
+          "test": {
+            "manifest": "iconography.style"
+          },
+          "action": "Choose an icon style (line, fill, duotone)"
+        },
+        {
+          "depth": 2,
+          "id": "icon-source",
+          "label": "Icon set",
+          "test": {
+            "manifest": "iconography.source.type"
+          },
+          "action": "Pick an icon set"
+        },
+        {
+          "depth": 2,
+          "id": "icon-sizes",
+          "label": "Icon sizes (2+)",
+          "test": {
+            "manifest": "iconography.sizes",
+            "minItems": 2
+          },
+          "action": "Set standard icon sizes"
+        },
+        {
+          "depth": 3,
+          "id": "icon-rules",
+          "label": "3+ icon rules",
+          "test": {
+            "manifest": "iconography.rules",
+            "minItems": 3
+          },
+          "action": "Write 3 icon usage rules"
+        },
+        {
+          "depth": 3,
+          "id": "icon-check",
+          "label": "Icon rules pass check",
+          "test": {
+            "check": "iconography"
+          },
+          "action": "Fix icon rule issues"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "label": "Tone of voice",
+      "maxDepth": 3,
+      "criteria": [
+        {
+          "depth": 1,
+          "id": "voice-traits",
+          "label": "3+ voice traits",
+          "test": {
+            "manifest": "voice.traits",
+            "minItems": 3
+          },
+          "action": "Describe your voice in 3 words"
+        },
+        {
+          "depth": 1,
+          "id": "voice-example",
+          "label": "Example line",
+          "test": {
+            "manifest": "voice.examples",
+            "minItems": 1
+          },
+          "action": "Add one example line in your voice"
+        },
+        {
+          "depth": 2,
+          "id": "voice-use",
+          "label": "Words to use (5+)",
+          "test": {
+            "manifest": "voice.wordList.use",
+            "minItems": 5
+          },
+          "action": "List 5 words you use"
+        },
+        {
+          "depth": 2,
+          "id": "voice-avoid",
+          "label": "Words to avoid (5+)",
+          "test": {
+            "manifest": "voice.wordList.avoid",
+            "minItems": 5
+          },
+          "action": "List 5 words you avoid"
+        },
+        {
+          "depth": 2,
+          "id": "voice-audience",
+          "label": "Audiences",
+          "test": {
+            "manifest": "voice.audiences",
+            "minItems": 1
+          },
+          "action": "Name your audiences"
+        },
+        {
+          "depth": 3,
+          "id": "voice-rules",
+          "label": "3+ writing rules",
+          "test": {
+            "manifest": "voice.rules",
+            "minItems": 3
+          },
+          "action": "Write 3 writing rules"
+        },
+        {
+          "depth": 3,
+          "id": "voice-check",
+          "label": "Voice passes check",
+          "test": {
+            "check": "voice"
+          },
+          "action": "Fix voice conflicts"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "Layout & spacing",
+      "maxDepth": 3,
+      "criteria": [
+        {
+          "depth": 1,
+          "id": "layout-base",
+          "label": "Base spacing unit",
+          "test": {
+            "tokensAll": [
+              "spacing.base"
+            ]
+          },
+          "action": "Set a base spacing unit"
+        },
+        {
+          "depth": 2,
+          "id": "layout-scale",
+          "label": "Spacing scale (5+ steps)",
+          "test": {
+            "tokens": "spacing",
+            "minTokens": 5
+          },
+          "action": "Define a spacing scale"
+        },
+        {
+          "depth": 2,
+          "id": "layout-radius",
+          "label": "Corner radius (2+)",
+          "test": {
+            "tokens": "radius",
+            "minTokens": 2
+          },
+          "action": "Set corner radius sizes"
+        },
+        {
+          "depth": 3,
+          "id": "layout-grids",
+          "label": "Grids for web, slides, documents",
+          "test": {
+            "allOf": [
+              {
+                "manifest": "layout.grids.web"
+              },
+              {
+                "manifest": "layout.grids.slides"
+              },
+              {
+                "manifest": "layout.grids.documents"
+              }
+            ]
+          },
+          "action": "Define grids for web, slides and documents"
+        },
+        {
+          "depth": 3,
+          "id": "layout-check",
+          "label": "Spacing passes check",
+          "test": {
+            "check": "spacing"
+          },
+          "action": "Fix spacing issues"
+        }
+      ]
+    },
+    {
+      "id": "imagery",
+      "label": "Imagery",
+      "maxDepth": 2,
+      "criteria": [
+        {
+          "depth": 1,
+          "id": "imagery-style",
+          "label": "Imagery style",
+          "test": {
+            "manifest": "imagery.style"
+          },
+          "action": "Describe your imagery style"
+        },
+        {
+          "depth": 2,
+          "id": "imagery-examples",
+          "label": "3+ example images",
+          "test": {
+            "manifest": "imagery.examples",
+            "minItems": 3
+          },
+          "action": "Add 3 example images"
+        },
+        {
+          "depth": 2,
+          "id": "imagery-avoid",
+          "label": "2+ things to avoid",
+          "test": {
+            "manifest": "imagery.avoid",
+            "minItems": 2
+          },
+          "action": "List 2 things imagery must avoid"
+        }
+      ]
+    },
+    {
+      "id": "backgrounds",
+      "label": "Backgrounds",
+      "maxDepth": 3,
+      "criteria": [
+        {
+          "depth": 1,
+          "id": "bg-one",
+          "label": "A brand background",
+          "action": "Create a subtle brand background",
+          "test": {
+            "manifest": "backgrounds.items",
+            "minItems": 1
+          }
+        },
+        {
+          "depth": 2,
+          "id": "bg-themes",
+          "label": "Light and dark versions",
+          "action": "Add light and dark versions of the background",
+          "test": {
+            "allOf": [
+              {
+                "background": {
+                  "theme": "light"
+                }
+              },
+              {
+                "background": {
+                  "theme": "dark"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "depth": 2,
+          "id": "bg-sizes",
+          "label": "2+ sizes",
+          "action": "Render the background for slides, documents and social sizes",
+          "test": {
+            "backgroundSizes": 2
+          }
+        },
+        {
+          "depth": 3,
+          "id": "bg-rules",
+          "label": "2+ usage rules",
+          "action": "Write 2 rules for where backgrounds may be used",
+          "test": {
+            "manifest": "backgrounds.rules",
+            "minItems": 2
+          }
+        },
+        {
+          "depth": 3,
+          "id": "bg-check",
+          "label": "Text stays readable on every background",
+          "action": "Fix backgrounds that make text hard to read",
+          "test": {
+            "check": "backgrounds"
+          }
+        }
+      ]
+    }
+  ],
+  "tiers": [
+    {
+      "id": "basic",
+      "label": "Basic",
+      "requires": {
+        "logo": 1,
+        "colour": 1,
+        "typography": 1
+      }
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "requires": {
+        "logo": 1,
+        "colour": 2,
+        "typography": 2,
+        "layout": 1
+      }
+    },
+    {
+      "id": "professional",
+      "label": "Professional",
+      "requires": {
+        "logo": 2,
+        "colour": 2,
+        "typography": 2,
+        "layout": 2,
+        "iconography": 1,
+        "voice": 1,
+        "imagery": 1,
+        "backgrounds": 1
+      }
+    }
+  ]
+}
